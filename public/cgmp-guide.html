@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쉽게 읽는 화장품 CGMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 상단 고정 파트 내비 + 가운데 읽기 칼럼(최대 760px). 조항마다 같은 구조의 카드 */
+:root{
+  --bg:#f6f8fa;
+  --paper:#ffffff;
+  --ink:#1d2730;
+  --muted:#5b6872;
+  --line:#dde4ea;
+  --accent:#1f6e8c;      /* 깊은 청록: 위생·신뢰 */
+  --accent-soft:#e6f2f6;
+  --warn:#b4541a;        /* 지적 사례 */
+  --warn-soft:#fbefe6;
+  --ok:#2f7a4a;          /* 실천 팁 */
+  --ok-soft:#e8f4ec;
+  --display:"Gowun Dodum","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11171c;--paper:#182128;--ink:#e6ecf0;--muted:#9fb0bc;--line:#2a3640;
+    --accent:#6cc0dc;--accent-soft:#1a3440;--warn:#f0a070;--warn-soft:#3a2619;--ok:#7fd09b;--ok-soft:#1c3324;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11171c;--paper:#182128;--ink:#e6ecf0;--muted:#9fb0bc;--line:#2a3640;
+  --accent:#6cc0dc;--accent-soft:#1a3440;--warn:#f0a070;--warn-soft:#3a2619;--ok:#7fd09b;--ok-soft:#1c3324;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.35}
+h1,h2{font-family:var(--display);font-weight:400}
+
+/* 내비 */
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .inner{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.top a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+nav.top a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* 표지 */
+header.hero{max-width:1040px;margin:0 auto;padding:56px 16px 24px}
+.hero .kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px}
+.hero h1{font-size:clamp(34px,6vw,54px);margin:16px 0 12px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.src span{font-size:13.5px;color:var(--muted);border:1px solid var(--line);background:var(--paper);padding:4px 10px;border-radius:8px}
+
+main{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+section.part{margin-top:56px}
+.part-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+.part-head .no{font-family:var(--display);font-size:20px;color:var(--accent);white-space:nowrap}
+.part-head h2{font-size:clamp(26px,4vw,34px);margin:0}
+.part-intro{color:var(--muted);max-width:720px;margin:12px 0 24px}
+
+/* 조항 카드 */
+article.rule{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px clamp(18px,4vw,36px);margin:20px 0}
+.rule-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.badge{font-size:13px;font-weight:700;color:var(--paper);background:var(--accent);padding:3px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+.rule h3{font-size:24px;margin:4px 0 6px;font-family:var(--body);font-weight:800}
+.oneline{font-size:18.5px;font-weight:500;margin:6px 0 18px;padding-left:14px;border-left:4px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:16px 18px}
+.box h4{margin:0 0 6px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box h4 .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.box p,.box ul{margin:0}
+.box ul{padding-left:20px}
+.box li+li{margin-top:4px}
+.easy{background:var(--accent-soft)}
+.easy .dot{background:var(--accent)}
+.case{background:var(--warn-soft)}
+.case h4{color:var(--warn)}
+.case .dot{background:var(--warn)}
+.case .item+.item{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--warn) 40%,transparent)}
+.case .tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:5px;padding:0 6px;margin-right:6px;font-variant-numeric:tabular-nums}
+.case .fix{color:var(--ink)}
+.case .fix b{color:var(--ok)}
+.tip{background:var(--ok-soft)}
+.tip h4{color:var(--ok)}
+.tip .dot{background:var(--ok)}
+.check{border:1px solid var(--line)}
+.check ul{list-style:none;padding:0}
+.check li{padding-left:30px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;border:2px solid var(--muted);border-radius:4px}
+.stack{display:grid;gap:16px;margin-top:16px}
+.note{font-size:15px;color:var(--muted)}
+
+/* 표 */
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.6;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 흐름 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}}
+.flow div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.flow b{display:block;color:var(--accent);font-size:13px}
+.flow strong{display:block;font-size:16.5px;margin:2px 0}
+.flow span{font-size:14.5px;color:var(--muted)}
+
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.verdict{grid-template-columns:1fr}}
+.verdict div{border-radius:12px;padding:16px;border:1px solid var(--line);background:var(--paper)}
+.verdict .v1{border-top:5px solid #c0392b}
+.verdict .v2{border-top:5px solid var(--warn)}
+.verdict .v3{border-top:5px solid var(--ok)}
+.verdict strong{font-size:18px}
+
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.terms div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.terms dt{font-weight:800}
+.terms dd{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+
+.pattern{display:grid;gap:12px;counter-reset:p}
+.pattern div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 64px;position:relative;counter-increment:p}
+.pattern div::before{content:counter(p);position:absolute;left:18px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:800;display:grid;place-items:center}
+.pattern strong{font-size:17.5px}
+.pattern p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+
+.callout{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:16px 20px;margin:12px 0}
+footer{max-width:1040px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="파트 이동">
+  <div class="inner">
+    <a href="#start">시작하기</a>
+    <a href="#part1">1. 사람</a>
+    <a href="#part2">2. 건물·시설</a>
+    <a href="#part3">3. 원료·자재·물</a>
+    <a href="#part4">4. 만들기·포장·출고</a>
+    <a href="#part5">5. 시험·검체·위탁</a>
+    <a href="#part6">6. 문제 대응·기록</a>
+    <a href="#summary">한 장 요약</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="kicker">화장품 제조사 현장용 해설</span>
+  <h1>쉽게 읽는 화장품 CGMP</h1>
+  <p class="lead">우수화장품 제조 및 품질관리기준을 조항별로 풀어 쓰고, 식약처 실사에서 실제로 지적된 사례와 우리 공장에서 바로 해볼 수 있는 점검표를 붙였습니다. CGMP 인증이 없는 제조사도 그대로 쓸 수 있게 만들었습니다.</p>
+  <div class="src">
+    <span>근거 ① CGMP 해설서 (식약처, 2024.12)</span>
+    <span>근거 ② 실시상황 평가업무 수행절차 (공무원 지침서, 2025.12)</span>
+    <span>근거 ③ 실시상황 평가 시 주요 보완사례집 (민원인 안내서, 2024.4)</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== 시작하기 ===================== -->
+<section class="part" id="start">
+  <div class="part-head"><span class="no">PART 0</span><h2>시작하기 전에</h2></div>
+  <p class="part-intro">CGMP는 법으로 꼭 받아야 하는 인증은 아닙니다. 식약처가 "이 정도는 지켜 달라"고 권장하는 기준입니다. 그래도 내용은 인증 여부와 상관없이 좋은 화장품을 만드는 기본기라서, 일반 제조사 점검에도 그대로 쓸 수 있습니다.</p>
+
+  <article class="rule">
+    <h3>CGMP를 식당 주방에 비유하면</h3>
+    <p class="oneline">깨끗한 주방에서(시설), 교육받은 요리사가(사람), 정해진 레시피대로(기준서) 만들고, 맛을 본 뒤에만(시험) 손님상에 내보내고(출고), 그 모든 과정을 적어 두는 것(기록)입니다.</p>
+    <div class="grid2">
+      <div class="box easy">
+        <h4><span class="dot"></span>CGMP가 막으려는 세 가지</h4>
+        <ul>
+          <li><b>사람의 실수</b>: 원료를 잘못 넣거나 라벨이 뒤바뀌는 일</li>
+          <li><b>오염</b>: 먼지, 미생물, 다른 제품이 섞이는 일</li>
+          <li><b>품질이 들쭉날쭉한 것</b>: 만들 때마다 결과가 다른 일</li>
+        </ul>
+      </div>
+      <div class="box tip">
+        <h4><span class="dot"></span>현장에서 기억할 한 문장</h4>
+        <p>"정해 두고(문서), 그대로 하고(실행), 했다는 걸 남긴다(기록)." 실사 보완사항 대부분이 이 셋 중 하나가 빠진 경우입니다.</p>
+      </div>
+    </div>
+  </article>
+
+  <h3>꼭 알아야 할 용어</h3>
+  <dl class="terms">
+    <div><dt>원료 · 자재 · 원자재</dt><dd>원료는 내용물에 들어가는 물질, 자재는 용기·라벨 같은 포장재, 둘을 합쳐 원자재라고 부릅니다.</dd></div>
+    <div><dt>반제품 → 벌크제품 → 완제품</dt><dd>반제품은 아직 공정이 남은 것, 벌크는 충전(용기에 담기) 직전까지 끝난 내용물, 완제품은 포장까지 끝나 출하할 수 있는 것입니다.</dd></div>
+    <div><dt>제조번호(뱃치·로트번호)</dt><dd>같은 조건에서 한 번에 만든 묶음에 붙이는 번호입니다. 문제가 생기면 이 번호로 거꾸로 추적합니다.</dd></div>
+    <div><dt>일탈</dt><dd>정해 둔 절차와 다르게 작업한 것입니다. 예: 원료 투입 순서를 바꿈, 설비가 작업 중 멈춤.</dd></div>
+    <div><dt>기준일탈(OOS)</dt><dd>시험 결과가 합격 기준을 벗어난 것입니다. 예: pH 기준 5.0~7.0인데 7.4가 나옴.</dd></div>
+    <div><dt>품질책임자</dt><dd>품질부서의 책임자입니다. 출고 승인, 부적합품 처리, 변경 승인 등 품질에 관한 최종 결정권자입니다.</dd></div>
+    <div><dt>청정도 등급(급지)</dt><dd>방마다 얼마나 깨끗해야 하는지 정한 등급입니다. 내용물이 공기에 드러나는 방일수록 높게(2급) 관리합니다.</dd></div>
+    <div><dt>검교정</dt><dd>저울·온도계 같은 측정기가 정확한지 표준과 비교해 확인하고 맞추는 일입니다.</dd></div>
+  </dl>
+
+  <h3 style="margin-top:40px">식약처 실사는 이렇게 진행됩니다</h3>
+  <div class="flow">
+    <div><b>1단계</b><strong>신청·서류 제출</strong><span>3회 이상 자체평가표, 조직, 시설 평면도, 제조·품질관리 현황</span></div>
+    <div><b>2단계 · 접수 후 30일 이내</b><strong>서류 검토</strong><span>미비하면 보완 요청(통상 1개월)</span></div>
+    <div><b>3단계 · 접수 후 45일 이내</b><strong>현장 실태조사</strong><span>조사관 2~3명, 제조소당 1~3일</span></div>
+    <div><b>4단계</b><strong>결과 통보</strong><span>적합이면 증명서 발급, 이후 3년에 1회 이상 사후관리</span></div>
+  </div>
+  <p>조사관은 고시 [별표 2] 평가표를 들고 조항별로 확인합니다. 지적사항은 세 등급으로 나뉩니다.</p>
+  <div class="verdict">
+    <div class="v1"><strong>부적합</strong><p>품질을 기대할 수 없는 경우입니다. 예: 거짓 문서 작성, 시험결과 부당 판정, 보완 요청을 끝내 이행하지 않음.</p></div>
+    <div class="v2"><strong>보완</strong><p>기준에 어긋나지만 1개월 안에 고칠 수 있는 경우입니다. 이행자료를 내야 하고, 재보완 기한은 10일입니다.</p></div>
+    <div class="v3"><strong>권고</strong><p>기준 위반은 아니지만 품질 향상을 위해 고치면 좋은 사항입니다. 이행자료 제출은 선택입니다.</p></div>
+  </div>
+
+  <div class="callout">
+    <b>자료를 볼 때 주의할 점</b>
+    <ul style="margin:6px 0 0;padding-left:20px">
+      <li>보완사례집(2024.4)은 옛 고시 표현인 "품질보증 책임자"를 씁니다. 현행 고시와 해설서는 <b>"품질책임자", "품질부서"</b>로 부릅니다. 같은 사람입니다.</li>
+      <li>완제품 보관용 검체 보관기간은 현행 고시 기준 <b>"사용기한까지"</b>입니다(개봉 후 사용기간 표시 제품은 제조일로부터 3년). 사례집 본문의 "사용기한 경과 후 1년"은 옛 문구입니다.</li>
+      <li>재작업 대상 조건(제조일 1년 이내 등)도 사례집에는 옛 조문이 실려 있습니다. 현행 고시는 "재작업 절차에 따를 것"으로 정합니다.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:32px">이 자료의 카드 읽는 법</h3>
+  <div class="grid2">
+    <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4><p>왜 필요한지, 현장 말로 풀어 쓴 설명</p></div>
+    <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4><p>보완사례집의 실제 지적과 업체가 고친 방법. 번호는 고시 조문 번호와 같습니다.</p></div>
+    <div class="box check"><h4>우리 공장 셀프 체크</h4><p>현장을 돌며 눈과 서류로 확인할 질문</p></div>
+    <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>시설을 다 갖추지 못한 일반 제조사가 먼저 할 일</p></div>
+  </div>
+</section>
+
+<!-- ===================== PART 1 사람 ===================== -->
+<section class="part" id="part1">
+  <div class="part-head"><span class="no">PART 1</span><h2>사람: 누가, 무엇을 책임지나</h2></div>
+  <p class="part-intro">고시 제3조~제6조. 좋은 설비보다 먼저 필요한 것은 "누가 결정하고, 누가 확인하는지"가 분명한 조직입니다.</p>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제3조</span></div>
+    <h3>조직의 구성</h3>
+    <p class="oneline">만드는 부서(제조)와 검사하는 부서(품질)를 따로 두고, 두 책임자는 서로 다른 사람이어야 합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <p>요리사가 자기 음식을 스스로 "합격"시키면 객관적일 수 없습니다. 그래서 제조책임자와 품질책임자는 한 사람이 겸직할 수 없고, 한쪽이 다른 쪽의 상사여서도 안 됩니다. 조직도는 문서로 만들어 두되, 대표이사를 꼭 넣을 필요는 없습니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">3-1</span>이미 CGMP를 받은 1공장과 새로 신청한 2공장의 품질부서·품질책임자가 같은 사람이었습니다.
+          <div class="fix"><b>고친 방법</b> 공장별로 품질부서와 품질책임자를 따로 지정하고 조직 기준서를 고쳐 제출</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>제조책임자와 품질책임자가 다른 사람이고, 결재 라인상 상하 관계가 아닌가?</li>
+        <li>조직도와 각자의 역할이 문서로 있고, 직원이 자기 위치를 알고 있는가?</li>
+        <li>공장이 두 곳 이상이면 공장마다 품질책임자가 있는가?</li>
+        <li>시험을 외부에 맡기더라도, 결과를 확인하고 제조에 피드백할 품질 담당자가 있는가?</li>
+      </ul></div>
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>인원이 적으면 보관관리, 시험 보조 같은 <b>담당자 업무는 겸직</b>할 수 있습니다. 겸직이 안 되는 것은 <b>제조책임자와 품질책임자 두 자리</b>입니다. 최소 인원 기준은 따로 없고, 규모와 품목 수에 맞게 정하면 됩니다.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제4조</span></div>
+    <h3>직원의 책임</h3>
+    <p class="oneline">모든 직원은 자기 역할을 알고, 규정을 지키고, 이상한 일을 보면 보고해야 합니다. 품질책임자에게는 여섯 가지 고유 업무가 있습니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>품질책임자의 여섯 가지 일</h4>
+        <ul>
+          <li>품질 관련 모든 문서와 절차를 검토·승인</li>
+          <li>품질 검사가 절차대로 진행되는지 확인</li>
+          <li>일탈이 생기면 조사하고 기록</li>
+          <li>적합 판정된 원자재·제품의 <b>출고 여부 결정</b></li>
+          <li>부적합품이 절차대로 처리되는지 확인</li>
+          <li>불만 처리와 제품 회수를 <b>주관</b></li>
+        </ul>
+        <p class="note" style="margin-top:8px">일부 업무는 사내 규정으로 위임할 수 있지만, 완제품 출하 승인은 위임할 수 없습니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">4-1</span>불만처리 규정과 회수관리 규정에 품질책임자가 주관자로 적혀 있지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 두 규정에 품질책임자가 주관하도록 개정</div></div>
+        <div class="item"><span class="tag">4-2</span>부적합품 관리 기준서에서 품질책임자가 처리 결과를 확인하는 절차가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 부적합품 조치 후 품질책임자가 최종 승인하는 단계를 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>규정집에서 "품질책임자"를 검색했을 때 위 여섯 가지가 모두 나오는가?</li>
+        <li>불만·회수·부적합품 규정의 결재란에 품질책임자 서명이 있는가?</li>
+        <li>작업자에게 "이상한 걸 보면 누구에게 말하나요?"라고 물으면 바로 답하는가?</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제5조</span></div>
+    <h3>교육훈련</h3>
+    <p class="oneline">1년 치 교육 계획을 세우고, 교육하고, 이해했는지 평가하고, 부족하면 다시 교육합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <p>교육은 "했다"로 끝나지 않습니다. 실사에서는 <b>계획서 → 실시 기록 → 평가 결과 → 미달자 재교육</b>이 이어지는지 봅니다. 신입사원은 기본 교육에 더해 업무별 추가 교육을 받은 뒤 작업에 들어가야 하고, 계약직도 작업 내용에 맞게 교육합니다.</p>
+        <p style="margin-top:8px">해설서는 세 가지 서식을 예로 듭니다. ① 연간 교육훈련계획서 ② 교육훈련 실시·평가기록 ③ 개인별 교육훈련이력서.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">5-1</span>교육 후 결과를 평가하는 기준이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 정기·수시 교육별 평가 기준을 기준서에 추가하고 평가 자료 제출</div></div>
+        <div class="item"><span class="tag">5-2</span>연간 교육훈련계획서가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 정기교육을 포함한 연간계획서 작성</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>올해 교육훈련계획서가 있고, 실제 실시 날짜와 맞는가?</li>
+        <li>교육마다 평가 결과(시험, 구두, 실습, 소감문 등)가 남아 있는가?</li>
+        <li>평가 미달자에게 재교육한 기록이 있는가?</li>
+        <li>기준서가 바뀌었을 때 관련 작업자에게 교육(회람 포함)한 기록이 있는가?</li>
+      </ul></div>
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>강의식이 아니어도 됩니다. 회람, 현장 실습, 구두 질문도 교육·평가 방법으로 인정됩니다. 핵심은 <b>"누가, 언제, 무엇을 배웠고, 이해했는지"를 한 장으로 남기는 것</b>입니다.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제6조</span></div>
+    <h3>직원의 위생</h3>
+    <p class="oneline">사람이 가장 큰 오염원입니다. 작업복, 손 씻기, 건강 상태, 방문객 출입까지 규칙으로 정합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <ul>
+          <li>작업장과 보관소에서는 정해진 작업복·모자·신발을 입고, 음식·음료·껌·흡연은 금지입니다.</li>
+          <li>손에 상처가 있거나 아픈 직원은 나을 때까지(또는 의사 소견이 있을 때까지) 제품에 직접 닿는 일을 하지 않습니다.</li>
+          <li>방문객은 미리 위생 교육을 하고, 반드시 직원이 동행하며, 소속·이름·목적·출입 시간·동행자를 기록합니다.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">6-1</span>2급지와 3급지 작업복이 똑같아서 누가 어디서 일하는지 구분이 안 됐습니다.
+          <div class="fix"><b>고친 방법</b> 급지별로 작업복 기준을 다르게 정함(색상 등)</div></div>
+        <div class="item"><span class="tag">6-2</span>복장 점검은 하고 있었지만, 불량일 때 어떻게 하는지가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 복장이 부적합하면 출입을 막고, 고친 뒤 들어가도록 절차 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>작업장 입구에 복장 규정과 손 씻는 방법이 붙어 있는가?</li>
+        <li>작업복만 보고도 어느 구역 작업자인지 알 수 있는가?</li>
+        <li>작업 전 복장·건강 점검 기록이 있고, 불량일 때 조치 방법이 정해져 있는가?</li>
+        <li>방문객 출입 기록부가 있는가?</li>
+      </ul></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== PART 2 건물·시설 ===================== -->
+<section class="part" id="part2">
+  <div class="part-head"><span class="no">PART 2</span><h2>건물과 시설: 깨끗하게 지키는 공간</h2></div>
+  <p class="part-intro">고시 제7조~제10조. 실사 보완사례가 가장 많이 나온 영역입니다. 비싼 설비보다 "틈, 동선, 표시, 기록"에서 주로 지적됩니다.</p>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제7조</span></div>
+    <h3>건물</h3>
+    <p class="oneline">건물은 제품을 보호하고, 청소하기 쉽고, 원료·포장재·제품이 섞이지 않도록 지어야 합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <p>사람이 다니는 길(인동선)과 물건이 다니는 길(물동선)이 엉키지 않게 배치하는 것이 핵심입니다. 길이 겹칠 수밖에 없으면 <b>시간을 나눠</b> 쓰고, 사람과 대차가 함께 지나도 될 만큼 통로 폭을 확보합니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">7-1</span>외부와 보관소 사이 출입문 아래에 틈이 있었습니다.
+          <div class="fix"><b>고친 방법</b> 문 하단에 스커트(고무 막이)를 달고 사진 제출</div></div>
+        <div class="item"><span class="tag">7-2</span>부적합품 보관소(4급지)와 포장실(3급지) 사이 벽에 틈이 있었습니다.
+          <div class="fix"><b>고친 방법</b> 벽 틈을 밀폐 시공하고 사진 제출</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>문 아래, 벽, 배관이 지나가는 구멍에 빛이 새거나 틈이 보이지 않는가?</li>
+        <li>평면도에 사람 동선과 물건 동선이 그려져 있고, 실제로 그렇게 다니는가?</li>
+        <li>제조실을 다른 방으로 가는 통로로 쓰고 있지 않은가?</li>
+      </ul></div>
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>공사 없이도 할 수 있는 것부터 하세요. <b>손전등으로 문틈 비춰 보기</b>, 바닥 테이프로 동선 표시하기, 작업이 없을 때만 통과하도록 규칙 정하기는 해설서 FAQ에서도 인정하는 방법입니다.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제8조</span></div>
+    <h3>시설과 설비</h3>
+    <p class="oneline">방은 제형에 따라 나누고, 표면은 매끄럽게, 공기는 깨끗하게, 설비는 청소하기 쉽게 만듭니다.</p>
+    <div class="box easy"><h4><span class="dot"></span>청정도 등급, 이렇게 나눕니다</h4>
+      <p>기준은 "내용물이 공기에 드러나느냐"입니다. 드러나는 방은 2급, 포장만 하는 방은 3급, 밀폐된 채 보관하는 곳은 4급입니다.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>등급</th><th>어떤 곳</th><th>해당 작업실 예</th><th>관리 기준 예</th><th>복장</th></tr></thead>
+        <tbody>
+          <tr><td>1급</td><td>청정도 엄격 관리</td><td>클린벤치</td><td>낙하균 10개/hr 또는 부유균 20개/㎥</td><td>작업복·모자·신발</td></tr>
+          <tr><td>2급</td><td>내용물이 노출되는 방</td><td>제조실, 충전실, 칭량실, 벌크 보관소, 미생물실</td><td>환기 10회/hr 이상 또는 차압, 낙하균 30개/hr 또는 부유균 200개/㎥</td><td>작업복·모자·신발</td></tr>
+          <tr><td>3급</td><td>내용물이 노출되지 않는 방</td><td>포장실, 갱의실</td><td>차압 관리, 포장재는 외부 청소 후 반입</td><td>작업복·모자·신발</td></tr>
+          <tr><td>4급</td><td>밀폐 보관·일반 작업</td><td>원료·포장재·완제품 보관소, 일반 시험실</td><td>환기</td><td>규정 없음</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">온도는 1~30℃, 습도는 80% 이하로 관리하는 것이 해설서 기준입니다(제품 특성상 다르면 근거를 두고 따로 정함). 공기는 깨끗한 방에서 덜 깨끗한 방으로 흐르도록 <b>2급 &gt; 3급 &gt; 4급</b> 순으로 실내 압력을 높게 둡니다. 가루가 날리는 파우더 충전실은 예외로 음압을 쓸 수 있습니다.</p>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box easy"><h4><span class="dot"></span>설비에서 보는 것</h4>
+        <ul>
+          <li>제품이 닿는 면은 스테인리스(304, 316) 같은 반응하지 않는 재질</li>
+          <li>호스는 세척·건조 후 바닥에 닿지 않게 걸어서 보관, 제품별 전용</li>
+          <li>노출 배관은 벽에서 띄워 고정(청소하기 쉽게)</li>
+          <li>배수관은 역류 방지, 조명은 깨질 때를 대비한 처리 절차</li>
+          <li>공조 필터는 점검·교체 기준을 정해 기록</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">8-1</span>2급·3급 작업자가 같은 갱의실을 쓰고 같은 복도로 2급 제조실에 들어갔습니다.
+          <div class="fix"><b>고친 방법</b> 급지별 갱의실을 분리하고, 갈아입은 곳과 같은 급지에만 출입</div></div>
+        <div class="item"><span class="tag">8-2</span>"세척 완료" 상태의 가마 안에 물기가 남아 있었고, 누가 언제 씻었는지 알 수 없었습니다.
+          <div class="fix"><b>고친 방법</b> 완전 건조 확인 후 뚜껑 닫기, 설비에 세척자·세척일·이전 제품명을 적는 현황판 부착</div></div>
+        <div class="item"><span class="tag">8-3</span>일부 2급지 방(세척실 등)은 낙하균 시험을 하지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 모든 2급지에 측정 위치를 추가하고 시험 결과 제출</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>평면도에 방마다 급지가 표시돼 있고, 급지가 바뀌는 곳에 차압계가 있는가?</li>
+        <li>등급을 정한 모든 방에서 환경(낙하균 등)을 정기적으로 측정하는가?</li>
+        <li>바닥·벽·천장 모서리가 둥글게 마감되어 먼지가 쌓이지 않는가?</li>
+        <li>세척한 설비 안이 말라 있고, 세척 상태표가 붙어 있는가?</li>
+        <li>외부로 열리는 창문이 없거나, 열리는 경우 방충망 등으로 막혀 있는가?</li>
+      </ul></div>
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>에어샤워와 중앙 공조(AHU)는 <b>필수가 아닙니다</b>. 기존 건물에는 팬필터유닛(FFU)이나 전열교환기로 환기와 필터링을 할 수 있습니다. 다만 해설서는 최소 <b>중성능 필터</b>를 권하고, 가정용 방충망 수준의 흡기팬만으로 제조하는 것은 재검토 대상이라고 합니다. 전실이 없으면 차압으로 대신할 수 있습니다.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제9조</span></div>
+    <h3>작업소의 위생</h3>
+    <p class="oneline">벌레·쥐를 막고, 바닥·벽·천장을 늘 깨끗이 하고, 효과가 확인된 세제·소독제를 씁니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>설비 세척의 원칙</h4>
+        <ul>
+          <li>물로 씻는 것이 가장 좋고, <b>세제는 가급적 쓰지 않습니다</b>(벽에 남아 제품에 섞이기 쉬움). 쓴다면 잔류 확인이 필요합니다.</li>
+          <li>분해할 수 있는 부품은 분해해서 씻습니다.</li>
+          <li>씻은 뒤 반드시 "판정"합니다: 눈으로 보기 → 흰·검은 천으로 닦아 보기 → 헹군 물 분석 순.</li>
+          <li>판정이 끝나면 말리고 덮어서 보관하고, 쓰기 전에 다시 눈으로 확인합니다.</li>
+          <li>소독은 보통 70~80% 에탄올이나 뜨거운 정제수로 합니다.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">9-1</span>방충·방서를 외부 업체에 맡기면서, 의뢰 절차와 결과 검토 방법이 기준서에 없었습니다.
+          <div class="fix"><b>고친 방법</b> 외부 위탁 사실, 의뢰 절차, 결과 검토·판정 방법을 해충관리 기준서에 추가</div></div>
+        <div class="item"><span class="tag">9-2</span>소독용 70% 에탄올에 사용기한이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 소독제 사용기한 부여 기준을 세칙에 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>방충·방서 업체 보고서를 받은 뒤 누가 검토했는지 서명이 있는가? 사용 약제 정보도 받았는가?</li>
+        <li>소독제 분무병에 조제일과 사용기한이 적혀 있는가?</li>
+        <li>설비마다 "세척 대기 / 세척 중 / 세척 완료" 표시가 있는가?</li>
+        <li>골판지·나무 부스러기가 작업장 안에 쌓여 있지 않은가?</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제10조</span></div>
+    <h3>유지관리</h3>
+    <p class="oneline">고장 나고 고치는 것이 아니라, 계획을 세워 미리 점검합니다. 측정기는 정기적으로 검교정합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <ul>
+          <li><b>예방 정비</b>: 설비별 연간 점검 계획, 점검 체크시트(외관, 작동, 기능, 청소, 부품 교체)</li>
+          <li><b>고장 표시</b>: 고장·정비 중 설비에 "사용 불가" 표시</li>
+          <li><b>사용 제한</b>: 허가받은 사람만 가동(열쇠, 권한 설정)</li>
+          <li><b>검교정 + 성능점검</b>: 1년에 한 번 외부 검교정만으로는 부족합니다. 저울은 쓰기 전에 영점·수평을 확인합니다.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">10-1</span>쉬고 있는 설비에 붙일 식별표 규정이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 규정을 만들고 "사용불가" 식별표를 붙인 사진 제출</div></div>
+        <div class="item"><span class="tag">10-2</span>전자저울을 외부 검교정만 받고 평소 성능 점검은 하지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 청결·영점·수평을 확인하는 저울 일일점검 기록서 도입</div></div>
+        <div class="item"><span class="tag">10-3</span>온습도계를 사내 표준계로 검교정했지만 방법과 기록이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 사내 검교정 방법·절차를 규정에 넣고 기록서 작성</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>저울, 온습도계, pH미터에 검교정 유효기간 스티커가 붙어 있고 기한이 지나지 않았는가?</li>
+        <li>저울 옆에 일일점검표가 있고 오늘 날짜가 기록돼 있는가?</li>
+        <li>고장 난 설비가 표시 없이 작업장에 서 있지 않은가?</li>
+        <li>자동화 설비의 설정값을 아무나 바꿀 수 없게 막혀 있는가?</li>
+      </ul></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== PART 3 원료·자재·물 ===================== -->
+<section class="part" id="part3">
+  <div class="part-head"><span class="no">PART 3</span><h2>원료·자재·물: 들어오고 쌓이고 나가는 것</h2></div>
+  <p class="part-intro">고시 제11조~제14조. 원료와 포장재가 "지금 써도 되는 상태인지" 누구나 한눈에 알 수 있어야 합니다.</p>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제11조</span></div>
+    <h3>입고관리</h3>
+    <p class="oneline">공급업체를 평가해 고르고, 들어온 물건은 서류와 실물을 맞춰 보고, 상태(검사중·적합·부적합)를 표시합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>입고할 때 세 가지를 맞춰 봅니다</h4>
+        <p><b>구매요구서(주문서) = 공급업체 성적서 = 실물</b>. 하나라도 다르면 입고를 보류하고 따로 둡니다. 포장 훼손, 봉인 파손, 표기 오류도 눈으로 확인합니다.</p>
+        <p style="margin-top:8px">원자재 용기와 시험기록서에 반드시 적을 네 가지:</p>
+        <ul><li>공급자가 정한 제품명</li><li>공급자명</li><li>수령일자</li><li>공급자 제조번호(없으면 자체 관리번호)</li></ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">11-1</span>원자재 입고 절차 자체를 확인할 수 없었습니다.
+          <div class="fix"><b>고친 방법</b> 입고 절차를 새로 정해 기준서 개정</div></div>
+        <div class="item"><span class="tag">11-2</span>자재 보관 라벨에 공급자명이, 검수 성적서에 입고일이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 라벨·성적서 양식에 해당 칸을 추가하고 양식 등록</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>공급업체 평가표와 승인 목록이 있는가? 주기적으로 재평가하는가?</li>
+        <li>창고에서 아무 원료나 집어 들었을 때 네 가지 필수 항목이 라벨에 다 있는가?</li>
+        <li>"검사중" 라벨이 붙은 원료가 적합 판정 없이 쓰이지 않는가?</li>
+      </ul></div>
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>원료 시험을 다 할 수 없다면, 대한화장품협회 자율규약의 '원료공급자 검사결과 신뢰 기준'을 충족할 때 <b>공급자 성적서로 갈음</b>할 수 있습니다. 단, 기능성 주성분 원료는 고시 규격의 전 항목 시험이 필요합니다.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제12조</span></div>
+    <h3>출고관리</h3>
+    <p class="oneline">적합 판정된 원자재만, 먼저 들어온 것부터(선입선출) 내보내고, 그걸 확인할 수 있어야 합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <p>냉장고에서 우유를 꺼낼 때 유통기한 빠른 것부터 쓰는 것과 같습니다. 나중에 들어온 원료의 사용기한이 더 짧으면 그것을 먼저 써도 되고, 다른 특별한 사유가 있으면 문서화된 절차에 따라 순서를 바꿀 수 있습니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">12-1</span>원료·자재를 내보낼 때 품질검사 적합 여부를 확인하는 절차가 기준서에 없었습니다.
+          <div class="fix"><b>고친 방법</b> 출고 시 적합 여부 확인 단계를 기준서에 추가</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제13조</span></div>
+    <h3>보관관리</h3>
+    <p class="oneline">바닥과 벽에서 띄워 보관하고, 적합·시험중·부적합을 서로 다른 구역에 두고, 보관기한이 지나면 재평가합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <ul>
+          <li>보관기한은 원칙적으로 <b>원료 공급사의 사용기한</b>을 따릅니다. 제조사가 임의로 연장할 수 없고, 공급사가 연장해 줄 때만 가능합니다.</li>
+          <li>사용기한 안에서 자체 재시험 주기와 최대 보관기간을 정합니다.</li>
+          <li>소분해서 다른 용기에 옮기면 원래와 같은 라벨을 붙입니다.</li>
+          <li>쓰고 남은 포장재는 같은 형태로 다시 묶고 "환입" 라벨로 남은 수량을 표시합니다.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">13-1</span>적합 원료, 시험중 원료, 부적합 원료가 한곳에 섞여 있었습니다.
+          <div class="fix"><b>고친 방법</b> 세 구역을 따로 만들고 사진과 개정 기준서 제출</div></div>
+        <div class="item"><span class="tag">13-2</span>원료·자재의 보관기간이 정해져 있지 않아 재평가 체계도 없었습니다.
+          <div class="fix"><b>고친 방법</b> 보관기간과 재평가 시스템을 기준서에 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>원료가 팔레트나 선반 위에 있고, 바닥·벽에 직접 닿지 않는가?</li>
+        <li>부적합품 구역이 따로 있고, 필요하면 잠금장치가 있는가?</li>
+        <li>사용기한이 지난 원료가 창고에 섞여 있지 않은가?</li>
+        <li>보관소 출입이 담당자로 제한되어 있는가?</li>
+      </ul></div>
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>공간이 좁으면 구역을 벽으로 나누지 않아도 됩니다. <b>선반 칸, 바닥 라인, 색깔 라벨</b>처럼 서로 헷갈리지 않는 방법이면 됩니다. 전산 창고처럼 확실히 구분되는 시스템도 인정됩니다. 다만 입고 시 바로 반품하더라도, 사용 중 부적합이 나올 수 있으니 부적합품 구역은 있어야 합니다.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제14조</span></div>
+    <h3>물의 품질</h3>
+    <p class="oneline">화장품에서 물은 가장 많이 들어가는 원료입니다. 용도별 기준을 정하고, 정기적으로 검사하고, 고이지 않게 공급합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <p>정제수에는 수돗물의 염소 같은 살균 성분이 없어서 <b>미생물이 자라기 쉽습니다</b>. 그래서 한 번 쓴 정제수 통을 다시 쓰거나 오래 둔 물을 쓰면 안 되고, 배관은 순환 구조로 고이지 않게 합니다.</p>
+        <div class="tbl"><table style="min-width:0">
+          <thead><tr><th>주기(예시)</th><th>시험 항목</th></tr></thead>
+          <tbody>
+            <tr><td>매일 제조 전</td><td>성상(외관·냄새), pH, 총유기탄소(TOC), 전도도</td></tr>
+            <tr><td>매주</td><td>순도시험(염화물, 황산염, 질산성질소 등), 채취 지점별 미생물</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">검체는 밸브를 열어 일정량 흘려보낸 뒤, 실제 제조 때와 같은 방식(호스 연결 등)으로 채취합니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">14-1</span>정제수 기준에 암모늄·증발잔류물을 넣어 놓고 실제로는 시험하지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 빠진 항목을 시험한 성적서 제출</div></div>
+        <div class="item"><span class="tag">14-2</span>정제수 채취 방법, 주의사항, 오염 방지 대책이 기준서에 없었습니다.
+          <div class="fix"><b>고친 방법</b> 세 가지를 정제수 관리 기준서에 추가</div></div>
+        <div class="item"><span class="tag">14-3</span>채취 지점이 4곳인데 1곳에서만 미생물 시험을 했습니다.
+          <div class="fix"><b>고친 방법</b> 4곳 모두에서 시험하고 성적서 제출</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>용수 계통도가 있고, 모든 사용 지점에 채취구 번호가 표시돼 있는가?</li>
+        <li>기준서에 적은 시험 항목을 실제로 전부 하고 있는가?</li>
+        <li>필터, 이온교환수지, UV램프의 교체 주기를 정해 기록하는가?</li>
+        <li>정제수 보관 탱크가 스테인리스인가? 플라스틱이면 수질 영향을 검토했는가?</li>
+      </ul></div>
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>정제수실이 반드시 있어야 하는 것은 아닙니다. 규모와 제품에 맞게 정하면 됩니다. 대신 <b>어떤 물을 어디에 쓰는지</b>(제품용 정제수, 설비 세척용, 손 씻기용 상수)를 먼저 표로 정리하고, 제품용 물만큼은 기준과 시험 기록을 남기세요.</p></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== PART 4 만들기·포장·출고 ===================== -->
+<section class="part" id="part4">
+  <div class="part-head"><span class="no">PART 4</span><h2>만들기·포장·출고: 레시피대로, 기록하며</h2></div>
+  <p class="part-intro">고시 제15조~제19조. "문서에 적힌 대로 작업했는가"를 가장 꼼꼼히 보는 영역입니다.</p>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제15조</span></div>
+    <h3>기준서 등</h3>
+    <p class="oneline">4대 기준서를 갖춥니다. 제품표준서, 제조관리기준서, 품질관리기준서, 제조위생관리기준서입니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>기준서</th><th>주방에 비유하면</th><th>꼭 들어갈 내용(요약)</th></tr></thead>
+      <tbody>
+        <tr><td><b>제품표준서</b><br>(품목마다 1부)</td><td>메뉴별 레시피 카드</td><td>제품명, 작성일, 원료명·분량·제조단위당 기준량, 공정별 작업과 흐름도, 작업 중 주의사항, 원자재~완제품 기준·시험방법, <b>이 제품에 필요한</b> 시설·기기, 보관조건, 사용기한, 변경이력</td></tr>
+        <tr><td><b>제조관리기준서</b></td><td>주방 운영 규칙</td><td>작업소 출입제한, 공정검사 방법, 원자재 적합 확인 방법, 재작업 절차, 설비 점검·검교정, 원자재 입고·보관·부적합품 처리·혼동 방지·재고관리, 완제품 입출하, 위탁제조 관리</td></tr>
+        <tr><td><b>품질관리기준서</b></td><td>맛 검수 규칙</td><td>검체 채취 방법·주의사항·오염 방지, 시험기기 점검·검교정, 안정성시험(해당 시), 보관용 검체 관리, 표준품·시약 관리, 위탁시험 시 검체 송부·판정 방법</td></tr>
+        <tr><td><b>제조위생관리기준서</b></td><td>주방 위생 수칙</td><td>작업원 건강관리, 손 씻기·소독, 작업복 규격·세탁·착용, 작업실 청소 방법·주기·평가, 설비 세척·평가, 방충·방서 방법·주기</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <p>기준서는 한 권으로 묶어도, 여러 규정으로 나눠도 됩니다. 나눴다면 목록을 만들어 두세요. 개정하면 옛 사본은 현장에서 회수하고, 원본에는 "무효본"이라고 표시해 보관합니다. 제조지시서는 <b>작업자가 스스로 판단할 일이 없을 만큼</b> 자세히 씁니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">15-1</span>제품표준서에 원료 분량·기준량, 이론생산량·수율 기준, 필요한 시설·기기 등이 빠져 있었습니다.
+          <div class="fix"><b>고친 방법</b> 고시 제15조 항목대로 제품표준서 개정</div></div>
+        <div class="item"><span class="tag">15-2</span>제품표준서의 "시설·기기" 칸에 그 제품과 상관없는 공장 전체 설비를 다 적었습니다.
+          <div class="fix"><b>고친 방법</b> 해당 제품에 실제로 쓰는 시설·기기만 적도록 개정</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제16조</span></div>
+    <h3>칭량(원료 무게 달기)</h3>
+    <p class="oneline">원료는 깨끗한 용기에 정확하게 달고, 다는 동안 다른 원료가 섞이지 않게 합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <ul>
+          <li>칭량 전: 주변과 저울이 깨끗한지, 저울 검교정 기한과 일일점검을 확인</li>
+          <li>칭량은 실수가 허용되지 않아 <b>2인 1조</b>를 권장합니다(자동기록 저울이면 1인 가능).</li>
+          <li>원료는 하나씩 따로 달고, 도구도 원료마다 구분합니다.</li>
+          <li>칭량한 용기에는 품명, 칭량 양, 제조번호를 표시합니다.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">16-1</span>칭량실 집진기를 언제 켜고 끄는지, 칭량 전 음압이 유지되는지 확인하는 절차가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 작업 전 집진기 가동·음압 확인 절차와 집진기 점검기록서 추가</div></div>
+        <div class="item"><span class="tag">16-2</span>제조용 정제수를 먼지가 많은 세척실에서 받아 칭량했습니다.
+          <div class="fix"><b>고친 방법</b> 제조실에 정제수 배관을 새로 놓고 변경관리 보고서 제출</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제17조</span></div>
+    <h3>공정관리</h3>
+    <p class="oneline">공정마다 관리 기준(범위)을 정하고, 벗어나면 보고·조치합니다. 벌크는 표시해서 보관하고 최대 보관기간을 둡니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <ul>
+          <li>관리 기준은 "75℃"처럼 한 점이 아니라 "70~80℃"처럼 <b>범위</b>로 정합니다. 개발·생산 실적 데이터를 근거로 합니다.</li>
+          <li>벌크 용기 표시 네 가지: 명칭(코드), 제조번호, 끝난 공정명, 필요 시 보관조건</li>
+          <li>남은 벌크는 밀폐해 재보관할 수 있지만 권장하지 않습니다. 자주 쓰는 벌크는 미리 소분합니다.</li>
+          <li>하지 않는 작업도 적어 둡니다. 예: 재작업을 하지 않는 회사라면 "재작업을 하지 않는다"고 명시</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">17-1</span>제품표준서의 공정과 제조지시·기록서의 공정이 서로 달랐습니다.
+          <div class="fix"><b>고친 방법</b> 제품표준서대로 작업·기록하도록 제조지시서 개정</div></div>
+        <div class="item"><span class="tag">17-2</span>벌크 최대 보관기간과, 기한이 가까워졌을 때 품질을 다시 확인하는 절차가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 최대 보관기간 설정과 사용 전 재확인 절차를 기준서에 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>제품표준서와 제조기록서를 나란히 놓고 공정 순서·조건이 같은가?</li>
+        <li>벌크 보관소의 모든 통에 네 가지 표시가 있는가?</li>
+        <li>기록서에 범위를 벗어난 값이 있는데 일탈 보고서가 없는 경우는 없는가?</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제18조</span></div>
+    <h3>포장작업</h3>
+    <p class="oneline">포장지시서에 따라 작업하고, 시작 전에 라인을 점검하고, 작업 중에도 정기적으로 확인합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>포장지시서 필수 다섯 가지</h4>
+        <ul><li>제품명</li><li>포장 설비명</li><li>포장재 리스트</li><li>상세한 포장공정</li><li>포장지시수량</li></ul>
+        <p style="margin-top:8px">작업 전 점검(라인 스타트업): 문서가 다 있는지, 설비가 깨끗하고 작동하는지, <b>이전 제품의 용기·라벨·캡이 남아 있지 않은지</b>. 작업 중에는 충전량, 밀봉, 인쇄 상태를 주기적으로 확인합니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">18-1</span>충전·포장 지시서에 포장 설비명과 포장재 리스트 칸이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 두 칸을 추가해 양식 개정</div></div>
+        <div class="item"><span class="tag">18-2</span>작업 중 이상이 생겼을 때 어떻게 하는지 정해져 있지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 즉시 작업 중지 → 생산팀장 보고 → 원인 파악 후 공장장 보고 → 조치 후 재개로 절차화</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>라인 스타트업 체크리스트 한 장이 가장 효과가 큽니다. 라벨 혼입은 회수로 이어지기 쉬운 사고입니다. <b>작업 전·후에 라인 위 잔여 자재를 0개로 만드는 것</b>을 습관으로 만드세요.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제19조</span></div>
+    <h3>보관 및 출고</h3>
+    <p class="oneline">완제품은 시험에 합격하고 품질책임자가 승인한 것만 내보냅니다. 급해도 예외는 없습니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>완제품이 나가는 길</h4>
+        <p>포장 완료 → "시험중" 라벨 → 임시 보관 → 시험 합격 → "합격" 라벨 → 보관 → 품질책임자 출고 승인 → 출하. 출고할 제품은 원자재·부적합품·반품과 다른 구역에 둡니다. 재고는 주기적으로 실사합니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">19-1</span>월 1회 재고 실사를 한다고 규정했지만, 방법·기록·이상 시 조치가 없고 실제로 한 기록도 없었습니다.
+          <div class="fix"><b>고친 방법</b> 절차·기록 방법·조치 기준을 만들고 실사 결과 제출</div></div>
+        <div class="item"><span class="tag">19-2</span>긴급 출하 때는 품질책임자 승인 없이 성적서만으로 내보내도록 되어 있었습니다.
+          <div class="fix"><b>고친 방법</b> 긴급 출하도 품질책임자 승인을 받도록 개정</div></div>
+        <div class="item"><span class="tag">19-3</span>원자재와 완제품을 한 보관소에 섞어 두었습니다.
+          <div class="fix"><b>고친 방법</b> 보관소를 분리하고 사진 제출</div></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== PART 5 시험·검체·위탁 ===================== -->
+<section class="part" id="part5">
+  <div class="part-head"><span class="no">PART 5</span><h2>시험·검체·폐기·위탁: 합격을 증명하는 일</h2></div>
+  <p class="part-intro">고시 제20조~제23조. 품질부서가 "적합"이라고 말할 근거를 어떻게 만들고 남기는지에 관한 내용입니다.</p>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제20조</span></div>
+    <h3>시험관리</h3>
+    <p class="oneline">원자재부터 완제품까지 합격 기준을 정하고, 제조번호마다 시험 기록을 남기고, 적합·부적합·보류를 분명히 판정합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>기준을 벗어난 결과(OOS)가 나오면</h4>
+        <ol style="margin:0;padding-left:20px">
+          <li>책임자에게 보고</li>
+          <li>실험실 실수부터 조사(계산 실수, 기기 고장, 시약 문제)</li>
+          <li>필요하면 <b>처음과 다른 담당자</b>가 재시험</li>
+          <li>품질책임자가 결과를 검토하고 일탈·부적합·보류 중 하나로 판정</li>
+        </ol>
+        <p style="margin-top:8px">시약·표준품 라벨 필수 항목: 명칭, 개봉일, 보관조건, 사용기한, 역가(직접 만든 경우 제조자 서명).</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">20-1</span>시약(아세트산) 병에 역가가 적혀 있지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 시약 라벨 양식에 역가 칸 추가</div></div>
+        <div class="item"><span class="tag">20-2</span>배지(보관조건 2~25℃)를 두는 미생물 전실의 온도를 재지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 온도 기준을 정하고 온습도계 설치, 점검 기록</div></div>
+        <div class="item"><span class="tag">20-3</span>시험 기록이 정확한지 검토하는 절차가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 검토 절차를 만들고 성적서 하단에 검토자 서명란 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>성적서에 시험자와 별도로 검토자·승인자 서명이 있는가?</li>
+        <li>원자료(차트, 출력지 등)가 성적서와 연결되어 보관되는가?</li>
+        <li>시약장 병마다 개봉일과 사용기한이 적혀 있는가?</li>
+        <li>연구소와 시험실을 같이 쓴다면 검체·시약이 라벨로 구분되는가?</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제21조</span></div>
+    <h3>검체의 채취 및 보관</h3>
+    <p class="oneline">검체는 오염 없이 뽑아 표시하고, 완제품은 나중에 다시 확인할 수 있도록 보관용 검체를 남깁니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <ul>
+          <li>검체를 뽑은 원료 통은 원래처럼 다시 봉하고 "채취함" 표시를 합니다.</li>
+          <li>검체 용기에는 명칭(코드), 제조번호, 채취일을 적습니다.</li>
+          <li><b>보관용 검체</b>는 소비자 불만이 들어왔을 때 "그때 만든 제품"을 다시 시험하기 위한 것입니다. 뱃치마다 시험 2회 분량을, 시판 포장 그대로 보관합니다.</li>
+          <li>보관기간: <b>사용기한까지</b>. 개봉 후 사용기간을 표시하는 제품은 <b>제조일로부터 3년</b>.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">21-1</span>검체 용기에 채취 일자가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 검체 라벨 양식에 채취일 칸 추가</div></div>
+        <div class="item"><span class="tag">21-2</span>보관용 검체를 얼마나, 언제까지 보관하는지 정해져 있지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 채취량과 보관기한을 기준서에 추가</div></div>
+        <div class="item"><span class="tag">21-3</span>검체를 뽑은 원자재에 채취 표시를 하지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 채취 표시 라벨을 만들어 부착</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제22조</span></div>
+    <h3>폐기처리 등</h3>
+    <p class="oneline">문제 있는 제품이나 회수·반품된 제품을 버릴지 다시 작업할지는 품질책임자가 결정합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>재작업의 원칙</h4>
+        <ul>
+          <li>가장 좋은 것은 폐기입니다. 재작업은 원인을 알고, 품질에 악영향이 없다고 예측될 때만 합니다.</li>
+          <li>재작업은 제조부서가 <b>제안</b>하고 품질책임자가 <b>결정</b>합니다.</li>
+          <li>예: 충전량 부족분을 다시 충전, 로트 각인이 안 된 제품을 다시 각인</li>
+          <li>재작업품은 평소보다 더 많이 시험하고, 품질책임자 승인 전까지 다음 공정이나 출하에 쓸 수 없습니다.</li>
+          <li>폐기 대상은 따로 두고 규정에 따라 신속하게 폐기합니다.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">22-1</span>품질책임자가 폐기·재작업을 결정·승인하는 절차가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 부적합품·회수·반품 기준서에 품질책임자 승인 절차 추가</div></div>
+        <div class="item"><span class="tag">22-2</span>재작업 대상의 재평가 기준이 모호하고 기록 양식이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 재평가 기준과 재가공·재처리 관리대장 양식 추가</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제23조</span></div>
+    <h3>위탁계약</h3>
+    <p class="oneline">공정이나 시험 일부를 외부에 맡길 때는 업체를 평가하고, 문서로 계약하고, 감사합니다. 품질 책임은 맡긴 쪽에 남습니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <p>일을 맡겨도 책임까지 맡길 수는 없습니다. 맡기는 쪽은 공정과 원료를 정하고, 수탁업체 능력을 평가하고, 기술을 넘기고, 정기적으로 감사합니다. 맡은 쪽은 정해진 대로 만들고, 모든 기록을 맡긴 쪽이 볼 수 있게 남깁니다.</p>
+        <p style="margin-top:8px">계약서에 꼭 넣을 것: 범위와 책임 분담, <b>변경 시 사전 통보</b>, <b>일탈·기준일탈 발생 시 즉시 연락</b>, 무단 재위탁 금지, 감사 수용.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">23-1</span>제조·시험 위탁에 관한 절차가 아예 없었습니다.
+          <div class="fix"><b>고친 방법</b> 위·수탁생산관리 기준서 제정</div></div>
+        <div class="item"><span class="tag">23-2</span>수탁업체 평가 기준과 주기가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 시설 보유 여부를 포함한 평가 기준·주기를 기준서에 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>미생물 시험처럼 외부 기관에 맡기는 시험이 하나라도 있다면 이 조항이 적용됩니다. <b>시험기관 평가 기록, 의뢰서, 결과 검토 서명</b> 세 가지만 갖춰도 기본은 됩니다.</p></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== PART 6 문제 대응·기록 ===================== -->
+<section class="part" id="part6">
+  <div class="part-head"><span class="no">PART 6</span><h2>문제 대응과 기록: 잘못을 발견하고 고치는 힘</h2></div>
+  <p class="part-intro">고시 제24조~제29조. 문제가 안 생기는 공장은 없습니다. 생겼을 때 찾아내고, 고치고, 다시 안 생기게 하는 체계를 봅니다.</p>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제24조</span></div>
+    <h3>일탈관리</h3>
+    <p class="oneline">정해진 대로 하지 못한 일이 생기면 조사하고, 조치하고, 재발을 막습니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>중대한 일탈 vs 중대하지 않은 일탈</h4>
+        <p><b>중대한 일탈 예</b>: 기준서와 다른 방법으로 작업, 관리 기준에서 두드러지게 벗어남, 작업 중 설비 고장·정전, 보관 상태 이상으로 품질 영향 예상, 정해진 시험법과 다른 방법 사용, 작업 환경이 기준을 벗어남</p>
+        <p style="margin-top:8px"><b>중대하지 않은 일탈 예</b>: 설정값에서 10% 이하로 벗어나고 품질 영향이 없음이 확인된 경우, 같은 온도에서 원료 투입 순서만 바뀐 경우, 선입선출을 일시적·타당한 이유로 어긴 경우</p>
+        <p style="margin-top:8px">흐름: 발견·보고 → 의심 제품 격리 → 원인 조사 → 재발 방지 조치 → 효과 확인 → 기록·경향 분석</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">24-1</span>충전·포장 수율이 기준에 못 미친 로트가 있었는데 원인 조사 기록이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 일탈 조사 보고서 작성. 원인은 품목 변경 시 세팅 오류였고, 작업자 교육과 세팅 시 QC 확인을 추가</div></div>
+        <div class="item"><span class="tag">24-2</span>보관소 온습도를 24시간 자동 모니터링하면서도, 벗어났을 때 품질부서에 알리는 경로가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 일탈 발생 시 품질부서 통보와 부서별 검토·조치 방안을 기준서에 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>수율 미달, 온도 이탈, 설비 정지 같은 기록에 일탈 번호가 연결되어 있는가?</li>
+        <li>일탈 목록(대장)이 있고, 같은 일탈이 반복되는지 보는가?</li>
+        <li>모니터링 장비의 경보가 품질부서까지 전달되는가?</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제25조</span></div>
+    <h3>불만처리</h3>
+    <p class="oneline">소비자 불만은 모두 모아 빨리 조사하고, 같은 문제가 다른 제조번호에도 있는지 확인하고, 주기적으로 경향을 봅니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>불만 기록 필수 다섯 가지</h4>
+        <ol style="margin:0;padding-left:20px">
+          <li>접수 날짜</li>
+          <li>제기자 이름과 연락처(가능한 경우)</li>
+          <li>제품명, 제조번호를 포함한 불만 내용</li>
+          <li>조사·추적조사 내용, 처리 결과, 향후 대책</li>
+          <li>다른 제조번호 제품에도 영향이 없는지 점검</li>
+        </ol>
+        <p class="note" style="margin-top:8px">불만의 예: 이물, 이취, 변색, 포장·표시 결함, 배송 중 파손, 안전성 문제</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">25-1</span>다섯 항목 중 "다른 제조번호에 영향이 없는지 점검"만 빠져 있었습니다.
+          <div class="fix"><b>고친 방법</b> 같은 제품의 다른 로트를 재확인·비교하는 절차 추가</div></div>
+        <div class="item"><span class="tag">25-2</span>불만을 주기적으로 모아 경향을 보는 절차가 없었습니다.
+          <div class="fix"><b>고친 방법</b> 경향 검토서를 연 1회 불만처리위원회에 보고하도록 개정</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제26조</span></div>
+    <h3>제품회수</h3>
+    <p class="oneline">위해 우려가 있는 제품을 알게 되면 지체 없이 회수 조치를 합니다. 회수 책임자를 미리 정해 둡니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>회수 책임자가 하는 일</h4>
+        <ul>
+          <li>책임판매업자와 전체 회수 과정 조정</li>
+          <li>결함 제품 회수와 기록 보존</li>
+          <li>소비자 안전에 영향이 있으면 원활한 회수를 위한 조치</li>
+          <li>필요하면 회수품을 제조소 안에 격리 보관</li>
+          <li>필요하면 회수 과정을 주기적으로 평가</li>
+        </ul>
+        <p class="note" style="margin-top:8px">법정 절차(화장품법 시행규칙): 회수 대상임을 안 날부터 5일 안에 회수계획서 제출. 회수 기간은 위해성 가등급 15일, 나·다등급 30일 이내.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">26-1</span>회수 책임자 지정과 회수처리 절차를 확인할 수 없었습니다.
+          <div class="fix"><b>고친 방법</b> 품질책임자를 회수 책임자로 지정하고 절차를 기준서에 추가</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box tip"><h4><span class="dot"></span>작은 공장이라면</h4><p>회수는 거래처(책임판매업자)와 같이 움직여야 합니다. <b>연락 담당자 이름과 연락처, 출하 기록(언제 어느 제조번호를 어디로 몇 개)</b>을 바로 꺼낼 수 있게 해 두세요.</p></div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제27조</span></div>
+    <h3>변경관리</h3>
+    <p class="oneline">품질에 영향을 줄 수 있는 변경은 문서로 남기고, 품질책임자 승인을 받은 뒤에 실행합니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>이런 것도 변경입니다</h4>
+        <ul>
+          <li>교반기 모터를 더 강한 것으로 교체</li>
+          <li>포장기 속도를 분당 30개에서 60개로</li>
+          <li>설비 세척을 물에서 증기로</li>
+          <li>주요 원료 공급업체를 A사에서 B사로</li>
+          <li>배합을 조금 바꿈, 정제수 배관 추가</li>
+        </ul>
+        <p style="margin-top:8px">간단한 변경은 간단하게 하면 됩니다. 변경 제안(이유) → 승인 → 실행 → 결과 확인, 한두 장이면 충분합니다.</p>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">27-1</span>시설 변경이 변경관리 대상에 포함되어 있지 않았습니다.
+          <div class="fix"><b>고친 방법</b> 시설 등 변경도 대상에 넣어 기준서 개정</div></div>
+        <div class="item"><span class="tag">27-2</span>품질책임자 외에 다른 사람에게도 변경 승인 권한이 있었습니다.
+          <div class="fix"><b>고친 방법</b> 품질책임자 승인 후 실행하도록 개정</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제28조</span></div>
+    <h3>내부감사</h3>
+    <p class="oneline">우리 시스템이 계획대로 돌아가는지 스스로 정기 점검합니다. 자기 업무는 자기가 감사하지 않습니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>쉽게 말하면</h4>
+        <ul>
+          <li>품질부서는 제조부서를, 제조부서는 품질부서를 감사하는 <b>교차 점검</b>이 기본입니다.</li>
+          <li>방법: 면담, 현장 관찰, 문서 확인. 고시 평가표를 체크리스트로 써도 됩니다.</li>
+          <li>결과는 경영책임자와 피감사 부서장에게 공유하고, 결함은 시정하고, 시정됐는지 <b>후속 감사</b>로 확인합니다.</li>
+          <li>피감사 부서에는 최소 2주 전 통보, 보고서는 감사 후 1개월 이내 발행을 권장합니다.</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">28-1</span>내부감사 계획과 실행 기록이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 계획서 작성 후 감사 실시, 결과보고서 제출</div></div>
+        <div class="item"><span class="tag">28-2</span>감사팀이 자기 업무를 감사했습니다.
+          <div class="fix"><b>고친 방법</b> 독립적으로 다시 감사하고 시정·예방조치 결과보고서 제출</div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule">
+    <div class="rule-top"><span class="badge">제29조</span></div>
+    <h3>문서관리</h3>
+    <p class="oneline">문서는 만들고, 고치고, 나눠 주고, 거둬들이고, 버리는 규칙까지 정합니다. 기록은 작업과 동시에, 지워지지 않게 남깁니다.</p>
+    <div class="grid2">
+      <div class="box easy"><h4><span class="dot"></span>기록을 고치는 올바른 방법</h4>
+        <p>틀린 글자 위에 <b>두 줄을 긋고</b>(원래 내용이 보이게), 옆에 바른 내용, <b>수정 사유, 날짜, 서명</b>을 적습니다. 수정테이프, 덧쓰기, 연필은 안 됩니다.</p>
+        <ul style="margin-top:8px">
+          <li>서명은 사내에 등록한 서명만 씁니다(서명 관리대장).</li>
+          <li>원본은 품질부서가 보관하고, 현장에는 사본을 둡니다.</li>
+          <li>개정할 때는 사유, 날짜, 승인자, 개정번호를 남깁니다.</li>
+          <li>기록마다 보존기간을 정하고, 백업을 둡니다.</li>
+          <li>전자문서는 접근 제한, 수정 방지, 변경 기록, 백업이 갖춰져야 쓸 수 있습니다.</li>
+          <li>작업자 대부분이 한국어를 쓰면 문서도 한국어로 관리합니다(FAQ).</li>
+        </ul>
+      </div>
+      <div class="box case"><h4><span class="dot"></span>실사에서 이렇게 지적됐어요</h4>
+        <div class="item"><span class="tag">29-1</span>문서관리 기준서에 배포에 관한 내용이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 원본 보관과 사본 배포 절차 추가</div></div>
+        <div class="item"><span class="tag">29-2</span>개정 문서에 적을 사항(사유, 날짜, 승인, 개정번호) 규정이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 개정 절차를 기준서에 추가</div></div>
+        <div class="item"><span class="tag">29-3</span>지울 수 없는 잉크로 작업과 동시에 기록한다는 규정이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 기록·수정·삭제 규정 추가</div></div>
+        <div class="item"><span class="tag">29-4</span>기록문서 보존기간이 없었습니다.
+          <div class="fix"><b>고친 방법</b> 기록별 보존 연한을 명시</div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="box check"><h4>우리 공장 셀프 체크</h4><ul>
+        <li>현장 기록지에 수정테이프나 덧쓴 흔적이 없는가?</li>
+        <li>현장에 비치된 기준서가 최신 개정본인가? 옛 사본이 섞여 있지 않은가?</li>
+        <li>작업이 끝난 뒤 몰아서 쓴 기록(같은 펜, 같은 필체로 한 번에)이 보이지 않는가?</li>
+        <li>회사의 품질방침이 문서로 있고 직원이 알고 있는가?</li>
+      </ul></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===================== 한 장 요약 ===================== -->
+<section class="part" id="summary">
+  <div class="part-head"><span class="no">SUMMARY</span><h2>한 장 요약: 실사에서 반복되는 다섯 가지 패턴</h2></div>
+  <p class="part-intro">보완사례집의 사례 50여 건을 모아 보면 원인은 다섯 가지로 좁혀집니다. 현장 점검을 할 때 이 순서로 보면 빠짐이 적습니다.</p>
+  <div class="pattern">
+    <div><strong>규정은 있는데 "어떻게"가 없다</strong><p>누가, 언제, 어떤 방법으로, 이상이 있으면 무엇을 하는지가 빠진 경우입니다. 예: 복장 점검 불량 시 조치(6-2), 포장 중 이상 시 조치(18-2), 방충 외부위탁 결과 검토(9-1).</p></div>
+    <div><strong>양식에 필수 칸이 빠졌다</strong><p>고시에 적힌 기재 항목을 양식에 옮기지 않은 경우입니다. 예: 공급자명·입고일(11-2), 검체 채취일(21-1), 시약 역가(20-1), 포장 설비명(18-1), 검토자 서명(20-3).</p></div>
+    <div><strong>품질책임자 승인이 빠진 길이 있다</strong><p>예외 상황에서 품질책임자를 건너뛰는 경우입니다. 예: 긴급 출하(19-2), 다른 사람의 변경 승인(27-2), 폐기·재작업 결정(22-1), 불만·회수 주관(4-1).</p></div>
+    <div><strong>한다고 써 놓고 한 기록이 없다</strong><p>규정만 있고 실행 증거가 없는 경우입니다. 예: 재고 실사(19-1), 내부감사(28-1), 교육 평가(5-1), 정제수 시험 항목(14-1), 낙하균 측정 위치(8-3).</p></div>
+    <div><strong>물리적으로 섞이거나 뚫려 있다</strong><p>공간·동선·복장 구분이 안 되거나 틈이 있는 경우입니다. 예: 적합·부적합 원료 혼재(13-1), 원자재·완제품 혼재(19-3), 갱의실 공유(8-1), 문틈·벽틈(7-1, 7-2).</p></div>
+  </div>
+
+  <h3 style="margin-top:36px">처음 점검하는 공장이라면 이 순서로</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>순서</th><th>할 일</th><th>관련 조항</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>제조책임자와 품질책임자를 다른 사람으로 정하고 조직도 만들기</td><td>제3조, 제4조</td></tr>
+      <tr><td class="num">2</td><td>창고를 적합·검사중·부적합 구역으로 나누고 라벨 붙이기</td><td>제11조, 제13조</td></tr>
+      <tr><td class="num">3</td><td>품목별 제품표준서와 뱃치별 제조·포장 기록서 맞추기</td><td>제15조, 제17조, 제18조</td></tr>
+      <tr><td class="num">4</td><td>저울·온습도계 검교정과 일일점검표 붙이기</td><td>제10조, 제16조</td></tr>
+      <tr><td class="num">5</td><td>완제품 출고는 품질책임자 승인만으로, 보관용 검체 남기기</td><td>제19조, 제21조</td></tr>
+      <tr><td class="num">6</td><td>일탈·불만·변경을 적는 대장 하나씩 만들기</td><td>제24조, 제25조, 제27조</td></tr>
+      <tr><td class="num">7</td><td>기록 수정 규칙(두 줄 긋고 서명) 교육하기</td><td>제29조, 제5조</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+
+<footer>
+  이 자료는 식품의약품안전처의 「우수화장품 제조 및 품질관리기준(CGMP) 해설서」(2024.12.30), 「CGMP 실시상황 평가업무 수행절차(공무원 지침서)」(2025.12.16), 「CGMP 실시상황 평가 시 주요 보완사례집(민원인 안내서)」(2024.4.16)을 바탕으로 이해를 돕기 위해 다시 쓴 것입니다. 법적 효력이 없으며, 실제 적용 시에는 최신 고시와 원문을 확인하세요.
+</footer>
+
+</body>
+</html>
