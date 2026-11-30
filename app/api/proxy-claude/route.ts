@@ -12,7 +12,7 @@ export async function OPTIONS() {
 
 export async function POST(req: NextRequest) {
   try {
-    const { apiKey, prompt, max_tokens = 1200, model = "gemma2-9b-it" } = await req.json();
+    const { apiKey, prompt, max_tokens = 1200, model = "openai/gpt-oss-120b" } = await req.json();
 
     if (!apiKey || !prompt) {
       return NextResponse.json(
@@ -30,17 +30,25 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         model,
         max_tokens,
+        stream: true,
         messages: [{ role: "user", content: prompt }],
       }),
     });
 
-    const data = await response.json();
-
     if (!response.ok) {
+      const data = await response.json();
       return NextResponse.json(data, { status: response.status, headers: CORS_HEADERS });
     }
 
-    return NextResponse.json(data, { headers: CORS_HEADERS });
+    // SSE 스트림을 그대로 클라이언트에 전달
+    return new NextResponse(response.body, {
+      headers: {
+        ...CORS_HEADERS,
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-cache",
+        "X-Accel-Buffering": "no",
+      },
+    });
   } catch (e) {
     return NextResponse.json(
       { error: String(e) },
