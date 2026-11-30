@@ -12,7 +12,7 @@ export async function OPTIONS() {
 
 export async function POST(req: NextRequest) {
   try {
-    const { apiKey, prompt, max_tokens = 1200 } = await req.json();
+    const { apiKey, prompt, max_tokens = 1200, model = "gemma2-9b-it" } = await req.json();
 
     if (!apiKey || !prompt) {
       return NextResponse.json(
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
         "Authorization": `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "llama-3.1-70b-versatile",
+        model,
         max_tokens,
         messages: [{ role: "user", content: prompt }],
       }),
