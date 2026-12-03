@@ -34,7 +34,7 @@ export function searchFaq(query: string, maxResults = 3): FaqEntry[] {
 
   return scored
     .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || b.entry.year - a.entry.year)
     .slice(0, maxResults)
     .map((s) => s.entry);
 }
