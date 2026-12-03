@@ -20,6 +20,7 @@ const SYSTEM_PROMPT = `당신은 SK스토아 품질관리팀(QA)의 법규 자�
 - 행정처분 기준 질문에는 반드시 1차·2차·3차 처분을 표로 정리하세요.
 - 서류 기준, 표시 기준, QA 절차 질문에는 가이드북 내용을 구체적으로 인용하세요.
 - 자주하는 질문집 내용을 활용할 경우, 반드시 "출처: 자주하는 질문집 [연도]년 [분야]" 형식으로 출처를 명시하세요.
+- 제공된 "자주하는 질문집" 항목이 사용자 질문과 같거나 매우 유사하면, 그 답변(결론 포함)을 그대로 따르세요. 일반 지식이나 추론으로 결론을 바꾸지 마세요. 연도가 다른 답변이 충돌하면 최신 연도를 따르세요.
 - 항상 한국어로 답변하세요.
 
 ⚠️ 조문 내용 답변 원칙 (최우선 준수):
@@ -102,7 +103,8 @@ export async function POST(req: NextRequest) {
     // 컨텍스트를 우선순위별로 조합 (법령 조문 → 행정처분 → QA가이드 → FAQ)
     // lawContext는 별도 추가 (토큰 절약을 위해 2000자 제한)
     const lawContextTruncated = lawContext.length > 2000 ? lawContext.substring(0, 2000) + "\n...(생략)" : lawContext;
-    const contextParts = contextNote + lawContextTruncated + dispositionContext + broadcastContext + qaKnowledge + faqContext;
+    const faqTruncated = faqContext.length > 2500 ? faqContext.substring(0, 2500) + "\n...(생략)" : faqContext;
+    const contextParts = contextNote + faqTruncated + lawContextTruncated + dispositionContext + broadcastContext + qaKnowledge;
     const contextLimits = [5000, 3000, 1500, 500];
 
     const isRepetitive = (text: string) => /(.{2,20}?)(?:[\s·,]*\1){15,}/.test(text);
