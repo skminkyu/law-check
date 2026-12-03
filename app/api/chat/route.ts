@@ -87,9 +87,15 @@ export async function POST(req: NextRequest) {
     // 실제 사용 가능한 모델 조회 후 채팅 가능 모델만 필터링
     const modelList = await groqClient.models.list();
     const NON_CHAT = ["guard", "embed", "rerank", "whisper", "tts", "vision"];
+    const PREFERRED = ["gpt-oss-120b", "llama-3.3-70b", "kimi-k2", "qwen", "llama-4-maverick", "llama-4-scout", "gpt-oss-20b"];
+    const rank = (id: string) => {
+      const i = PREFERRED.findIndex((p) => id.toLowerCase().includes(p));
+      return i === -1 ? PREFERRED.length : i;
+    };
     const chatModels = modelList.data
       .map((m: { id: string }) => m.id)
-      .filter((id: string) => !NON_CHAT.some((kw) => id.toLowerCase().includes(kw)));
+      .filter((id: string) => !NON_CHAT.some((kw) => id.toLowerCase().includes(kw)))
+      .sort((a: string, b: string) => rank(a) - rank(b));
 
     if (chatModels.length === 0) throw new Error("사용 가능한 Groq 채팅 모델이 없습니다.");
 
@@ -99,18 +105,27 @@ export async function POST(req: NextRequest) {
     const contextParts = contextNote + lawContextTruncated + dispositionContext + broadcastContext + qaKnowledge + faqContext;
     const contextLimits = [5000, 3000, 1500, 500];
 
-    let response = null;
+    const isRepetitive = (text: string) => /(.{2,20}?)(?:[\s·,]*\1){15,}/.test(text);
+
+    let assistantMessage = "";
     outer: for (const limit of contextLimits) {
       const truncated = contextParts.length > limit ? contextParts.substring(0, limit) + "\n...(생략)" : contextParts;
       const fullSystem = SYSTEM_PROMPT + truncated;
 
       for (const modelName of chatModels) {
         try {
-          response = await groqClient.chat.completions.create({
+          const response = await groqClient.chat.completions.create({
             model: modelName,
             messages: [{ role: "system", content: fullSystem }, ...chatMessages],
-            max_tokens: 1024,
+            max_tokens: 2048,
+            temperature: 0.3,
           });
+          const text = (response.choices[0]?.message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+          if (!text || isRepetitive(text)) {
+            console.warn(`Groq model ${modelName} returned empty/repetitive output, trying next...`);
+            continue;
+          }
+          assistantMessage = text;
           break outer;
         } catch (e: unknown) {
           const status = (e as { status?: number }).status;
@@ -126,9 +141,7 @@ export async function POST(req: NextRequest) {
         }
       }
     }
-    if (!response) throw new Error("사용 가능한 Groq 모델이 없습니다.");
-
-    const assistantMessage = response.choices[0]?.message?.content || "";
+    if (!assistantMessage) throw new Error("사용 가능한 Groq 모델이 없습니다.");
 
     return NextResponse.json({ message: assistantMessage, category, categoryLabel });
   } catch (error) {
