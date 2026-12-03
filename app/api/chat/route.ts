@@ -6,6 +6,7 @@ import { getRelevantKnowledge } from "@/lib/qaKnowledge";
 import { getDispositionData } from "@/lib/dispositionData";
 import { getBroadcastCaseSummary } from "@/lib/broadcastCasesData";
 import { searchFaq, formatFaqContext } from "@/lib/faqSearch";
+import { searchFoodAdGuide, formatFoodAdGuideContext, isFoodAdQuestion } from "@/lib/foodAdGuideSearch";
 
 const getGroq = () => new Groq({ apiKey: process.env.GROQ_API_KEY || "" });
 
@@ -22,6 +23,12 @@ const SYSTEM_PROMPT = `당신은 SK스토아 품질관리팀(QA)의 법규 자�
 - 자주하는 질문집 내용을 활용할 경우, 반드시 "출처: 자주하는 질문집 [연도]년 [분야]" 형식으로 출처를 명시하세요.
 - 제공된 "자주하는 질문집" 항목이 사용자 질문과 같거나 매우 유사하면, 그 답변(결론 포함)을 그대로 따르세요. 일반 지식이나 추론으로 결론을 바꾸지 마세요. 연도가 다른 답변이 충돌하면 최신 연도를 따르세요.
 - 항상 한국어로 답변하세요.
+
+📌 식품 표시·광고 가이드라인 원칙 (식품 표시·광고 질문 시 최우선 준수):
+- "식품 등의 부당한 표시·광고 가이드라인 원문 발췌"가 제공되면, 판단 근거·주의 문구·위반사례·유권해석(Q&A)은 반드시 발췌 원문의 문장을 그대로 인용하세요.
+- 발췌 원문에 없는 내용을 추가하거나, 원문을 임의로 해석·확대·축소하거나, 원문과 다른 결론을 내리지 마세요.
+- 발췌 원문에서 질문에 대한 내용을 찾을 수 없으면 "가이드라인 발췌 내용에서 해당 사례를 찾지 못했습니다"라고 밝히고 추측하지 마세요.
+- 인용한 부분마다 "출처: 식품 등의 부당한 표시·광고 가이드라인(식약처, 2026.11.) N쪽" 형식으로 쪽수를 표시하세요.
 
 ⚠️ 조문 내용 답변 원칙 (최우선 준수):
 - 시스템 컨텍스트에 "행정처분 기준 (법령 내장 데이터)" 섹션이 제공됩니다.
@@ -78,6 +85,11 @@ export async function POST(req: NextRequest) {
     const faqEntries = searchFaq(lastMessage, 3);
     const faqContext = formatFaqContext(faqEntries);
 
+    const FOOD_CATEGORIES: LawCategory[] = ["식품표시광고", "건강기능식품", "식품위생"];
+    const useFoodAdGuide =
+      category === "식품표시광고" || (FOOD_CATEGORIES.includes(category) && isFoodAdQuestion(lastMessage));
+    const foodAdGuideContext = useFoodAdGuide ? formatFoodAdGuideContext(searchFoodAdGuide(lastMessage, 2)) : "";
+
     const chatMessages = messages.map((m: { role: string; content: string }) => ({
       role: m.role as "user" | "assistant",
       content: m.content,
@@ -103,9 +115,10 @@ export async function POST(req: NextRequest) {
     // 컨텍스트를 우선순위별로 조합 (법령 조문 → 행정처분 → QA가이드 → FAQ)
     // lawContext는 별도 추가 (토큰 절약을 위해 2000자 제한)
     const lawContextTruncated = lawContext.length > 2000 ? lawContext.substring(0, 2000) + "\n...(생략)" : lawContext;
-    const faqTruncated = faqContext.length > 2500 ? faqContext.substring(0, 2500) + "\n...(생략)" : faqContext;
-    const contextParts = contextNote + faqTruncated + lawContextTruncated + dispositionContext + broadcastContext + qaKnowledge;
-    const contextLimits = [5000, 3000, 1500, 500];
+    const faqLimit = foodAdGuideContext ? 1500 : 2500;
+    const faqTruncated = faqContext.length > faqLimit ? faqContext.substring(0, faqLimit) + "\n...(생략)" : faqContext;
+    const contextParts = contextNote + foodAdGuideContext + faqTruncated + lawContextTruncated + dispositionContext + broadcastContext + qaKnowledge;
+    const contextLimits = foodAdGuideContext ? [7000, 5000, 3500, 2000] : [5000, 3000, 1500, 500];
 
     const isRepetitive = (text: string) => /(.{2,20}?)(?:[\s·,]*\1){15,}/.test(text);
 
